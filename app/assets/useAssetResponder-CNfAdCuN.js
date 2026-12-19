@@ -1,0 +1,1 @@
+import{Fr as e}from"./tauri-Q_qBctXe.js";import{a as t}from"./index-BGX2nUi5.js";import{S as n}from"./store-CCBYg4x7.js";async function r(r,i){if(r.responseId)try{return await e(r.responseId,i),n.getState().removeNotification(r.id),!0}catch{}return await t(r.agentId,i)?(n.getState().removeNotification(r.id),!0):!1}function i(e){return t=>r(e,t)}export{i as t};

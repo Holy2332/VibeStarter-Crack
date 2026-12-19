@@ -1,0 +1,1 @@
+function e(e){e.traverse(e=>{let t=e;if(!t.isMesh)return;let n=t;n.isSkinnedMesh&&n.skeleton?.dispose(),t.geometry?.dispose();let r=Array.isArray(t.material)?t.material:[t.material];for(let e of r){if(!e)continue;let t=e;for(let e of Object.keys(t)){let n=t[e];n&&n.isTexture&&n.dispose()}e.dispose()}})}export{e as t};

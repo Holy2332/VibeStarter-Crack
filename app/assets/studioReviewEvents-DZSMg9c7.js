@@ -1,0 +1,1 @@
+var e=`vibestarter:studio-review-changed`;function t(t){let n=e=>t(e.detail);return window.addEventListener(e,n),()=>window.removeEventListener(e,n)}var n=`vibestarter:studio-credits-changed`;export{e as n,t as r,n as t};

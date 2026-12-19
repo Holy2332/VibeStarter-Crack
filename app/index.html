@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Starter</title>
+    <script>
+      // Anti-flash: applies the theme attribute *before* first paint,
+      // otherwise the user sees a white/dark flash on every cold start.
+      // Mirrors the resolution logic in src/hooks/useAppearance.ts.
+      // The Tauri store can't be read sync, so we cache the last resolved
+      // theme in localStorage; the hook keeps it in sync after boot.
+      // Keep this id list mirrored with THEME_IDS in src/lib/themes.ts.
+      (function () {
+        var THEMES = ["light", "dark", "classic", "nocturne", "phosphor", "catppuccin", "parchment"];
+        try {
+          var saved = localStorage.getItem("vibestarter:theme-resolved");
+          if (saved && THEMES.indexOf(saved) !== -1) {
+            document.documentElement.setAttribute("data-theme", saved);
+            return;
+          }
+          var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          document.documentElement.setAttribute("data-theme", prefersLight ? "light" : "dark");
+        } catch (_) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <script type="module" crossorigin="" src="/assets/index-BGX2nUi5.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useTranslation-BrmP_-Ou.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/react-dom-WIgOnGf8.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/createLucideIcon-0GqlnMZQ.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/router-Ds0BAkSR.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/triangle-exclamation-point-L8KPF05U.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/core-5A5Ti_Rw.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/core-CuL7fmDo.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/settings-BH5uN7Bd.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/binary-CTSC7dgM.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/errors-CsZVns72.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/projectAssets-D16YGCtT.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/platform-CMtBLhwR.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/tauri-Q_qBctXe.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/x-BsMWJy1Y.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/style-DOc6skV4.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/Modal-CDroHr2B.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/Button-hewYOZ13.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/book-open-rvC0uGbA.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/opener-CNdMeo1P.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/event-CLUWKELQ.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/store-CCBYg4x7.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/arrow-down-DCt1NYej.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/bot-43QcWY07.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/chevron-right-Dg7whQ_V.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/search-OI-rhTxs.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/cloudTeamEvents-Dy_Y2CH7.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/folder-down-BCYY2nEh.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/shopping-cart-Dk8zuINe.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/openCloudProject-BQmIp79T.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/StatusDot-D134z1GT.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/studioReviewEvents-DZSMg9c7.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/studioErrors-D6HnifDc.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useCloudRef-DssK4bpQ.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useProjectPresence-C6fUopuS.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/useCollaboratorStudio-BQdQrrDe.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/clipboard-C9BqGCQs.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BTHFQL8M.css">
+  </head>
+  <body>
+    <div id="splash-screen" style="
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-base, #1f1a15);
+      z-index: 9999;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    ">
+      <img src="/icon.png" alt="" width="72" height="72" style="
+        margin-bottom: 20px;
+        filter: drop-shadow(0 0 24px rgba(221, 136, 56, 0.28));
+      ">
+      <div style="
+        font-family: 'Geist', system-ui, -apple-system, sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--color-text-primary, #f2ede5);
+        letter-spacing: -0.02em;
+        margin-bottom: 32px;
+      ">VibeStarter</div>
+      <div style="
+        width: 120px;
+        height: 2px;
+        background: var(--color-border-subtle, #392f25);
+        border-radius: 2px;
+        overflow: hidden;
+      ">
+        <div style="
+          width: 40%;
+          height: 100%;
+          background: var(--color-accent, #dd8838);
+          border-radius: 2px;
+          animation: splash-slide 1.2s ease-in-out infinite;
+        "></div>
+      </div>
+      <style nonce="__TAURI_STYLE_NONCE__">@keyframes splash-slide{0%{transform:translate(-120px)}50%{transform:translate(200px)}to{transform:translate(-120px)}}</style>
+    </div>
+    <div id="root"></div>
+
+  
+
+</body></html>

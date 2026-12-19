@@ -1,0 +1,1 @@
+var e=-1/0;function t(t=performance.now()){e=t}function n(t=performance.now()){return t-e<500}export{t as n,n as t};

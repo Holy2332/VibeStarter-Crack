@@ -1,0 +1,1 @@
+var e=typeof navigator>`u`?``:navigator.userAgent.toLowerCase(),t=e.includes(`mac os`),n=e.includes(`windows`),r=!n&&!t&&e.includes(`linux`);function i(){return n?`windows`:t?`macos`:e.includes(`linux`)?`linux`:navigator.platform||`unknown`}var a=t?`macos`:void 0,o={mod:t?`⌘`:`Ctrl`,alt:t?`⌥`:`Alt`};export{o as a,n as i,r as n,a as o,t as r,i as t};

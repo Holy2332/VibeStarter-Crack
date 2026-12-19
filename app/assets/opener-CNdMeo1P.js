@@ -1,0 +1,1 @@
+import{n as e}from"./core-CuL7fmDo.js";async function t(t){await e(`open_url`,{url:String(t)})}export{t};

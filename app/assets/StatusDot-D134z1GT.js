@@ -1,0 +1,1 @@
+import{n as e}from"./createLucideIcon-0GqlnMZQ.js";var t=e(),n={none:`bg-border-strong`,ok:`bg-success`,wait:`bg-info`,warn:`bg-warning`};function r({tone:e,className:r}){return(0,t.jsx)(`span`,{"aria-hidden":!0,className:`${r?`${r} `:``}inline-block h-2 w-2 shrink-0 rounded-full ${n[e]}`})}export{r as t};

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Systeme / editeurs
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Sorties locales
+*.log

@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./core-CuL7fmDo.js";function n(){return e(`clipboard_read_text`)}function r(t){return e(`clipboard_write_text`,{text:t})}function i(e,n,r){return t(`clipboard_write_image`,e,{width:String(n),height:String(r)})}export{i as n,r,n as t};

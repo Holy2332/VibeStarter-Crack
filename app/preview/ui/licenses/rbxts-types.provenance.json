@@ -1,0 +1,25 @@
+{
+  "package": "@rbxts/types",
+  "version": "1.0.947",
+  "revision": "77d8f3207a61a579c0e22e1bd6b9931ce371ee99",
+  "license": "MIT",
+  "source": "https://github.com/roblox-ts/types/tree/77d8f3207a61a579c0e22e1bd6b9931ce371ee99",
+  "licenseEvidence": "package.json declares MIT; upstream revision and npm tarball contain no LICENSE file. Standard MIT permission text is supplied with contributor attribution; no upstream copyright year is invented.",
+  "tables": {
+    "classes": {
+      "source": "include/generated/None.d.ts",
+      "sha256": "ac64018e6c88a67a2367c9adb2ce0f9d88f0c548d2280b23a7278fc39c2d3c91",
+      "count": 740
+    },
+    "enums": {
+      "source": "@rbxts/types/include/generated/enums.d.ts",
+      "packageVersion": "1.0.947",
+      "sourceSha256": "571da3331de08a38251e97d129eadad5af121a9f29a786f16a0c052c68ce6f10",
+      "generator": "runtime/luau/tools/generate-enums.py",
+      "enumCount": 621,
+      "itemCount": 3588,
+      "aliasCount": 46,
+      "contents": "Names and numeric values only; no platform content."
+    }
+  }
+}

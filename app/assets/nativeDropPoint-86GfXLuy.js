@@ -1,0 +1,1 @@
+import{i as e}from"./platform-CMtBLhwR.js";function t(t){let n=e&&window.devicePixelRatio||1;return{x:t.x/n,y:t.y/n}}export{t};
