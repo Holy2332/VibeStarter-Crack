@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = 'Stop'
 
-$VM      = "C:\Users\Administrateur\AppData\Local\Vibe Starter\resources\vm"
+if ($env:VIBEVM) { $VM = $env:VIBEVM } else { $VM = "$env:LOCALAPPDATA\Vibe Starter\resources\vm" }
 $DISK    = "$env:USERPROFILE\Desktop\vibestarter-user.qcow2"
 $PORT    = 4555
 $LOGFILE = "$env:TEMP\v3d-serial-tcp.txt"
