@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Systeme / editeurs
+# Système / éditeurs
 Thumbs.db
 desktop.ini
 .vscode/
@@ -15,3 +15,6 @@ desktop.ini
 
 # Le binaire v3d est volontairement versionne (voir bin/README.md)
 !bin/v3d
+
+# Dossier de travail des outils (places, scenes, sorties)
+work/

@@ -124,8 +124,57 @@
     unregisterListener(_event, _id) {},
   };
 
+
+  // ---- real local tools (served by serve.py) ------------------------------------
+  // bridge.js runs in the browser and cannot start processes: these calls go to
+  // serve.py, which runs the real binaries (vibestarter-engine, v3d) and returns
+  // their output. Nothing here is simulated: if a tool is missing or fails, the
+  // promise rejects with the tool's real error. Nothing is called at startup.
+  async function localTool(method, route, body) {
+    const opts = { method, headers: {} };
+    if (method === "POST") {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body || {});
+    }
+    const res = await fetch(route, opts);
+    let data = null;
+    try { data = await res.json(); } catch (_) { data = null; }
+    if (!res.ok) {
+      const err = new Error((data && data.error) || ("HTTP " + res.status + " on " + route));
+      err.status = res.status;
+      err.details = data;
+      throw err;
+    }
+    return data;
+  }
+  const localTools = {
+    status: () => localTool("GET", "/api/tools"),
+    engineVersion: () => localTool("GET", "/api/engine/version"),
+    uploadPlace: (name, contentBase64) => localTool("POST", "/api/places", { name, content_base64: contentBase64 }),
+    engineRun: (o) => localTool("POST", "/api/engine/run", o),
+    engineUi: (o) => localTool("POST", "/api/engine/ui", o),
+    v3dVersion: () => localTool("GET", "/api/v3d/version"),
+    v3dNew: (o) => localTool("POST", "/api/v3d/new", o),
+    v3dRun: (o) => localTool("POST", "/api/v3d/run", o),
+    v3dLook: (o) => localTool("POST", "/api/v3d/look", o),
+    v3dPublish: (o) => localTool("POST", "/api/v3d/publish", o),
+  };
+  window.__VIBESTARTER_LOCAL_TOOLS__ = localTools;
+
   // ---- preview command handlers ----------------------------------------------
   const handlers = {
+    // real local tools, reachable through invoke() as "local_tools|<action>"
+    // (the app's own build never calls the engine; these are for local use)
+    "local_tools|status": () => localTools.status(),
+    "local_tools|engine_version": () => localTools.engineVersion(),
+    "local_tools|upload_place": (a) => localTools.uploadPlace(a.name, a.contentBase64),
+    "local_tools|engine_run": (a) => localTools.engineRun(a),
+    "local_tools|engine_ui": (a) => localTools.engineUi(a),
+    "local_tools|v3d_version": () => localTools.v3dVersion(),
+    "local_tools|v3d_new": (a) => localTools.v3dNew(a),
+    "local_tools|v3d_run": (a) => localTools.v3dRun(a),
+    "local_tools|v3d_look": (a) => localTools.v3dLook(a),
+    "local_tools|v3d_publish": (a) => localTools.v3dPublish(a),
     // app / window / settings
     get_user_settings: () => ({ ...settings }),
     patch_user_settings: (a) => {
