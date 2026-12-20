@@ -12,3 +12,6 @@ desktop.ini
 
 # Sorties locales
 *.log
+
+# Le binaire v3d est volontairement versionne (voir bin/README.md)
+!bin/v3d
