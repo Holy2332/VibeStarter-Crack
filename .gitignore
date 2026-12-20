@@ -13,8 +13,8 @@ desktop.ini
 # Sorties locales
 *.log
 
-# Le binaire v3d est volontairement versionne (voir bin/README.md)
-!bin/v3d
+# Les binaires de bin/ sont volontairement versionnes (voir bin/README.md)
+!bin/*
 
 # Dossier de travail des outils (places, scenes, sorties)
 work/
