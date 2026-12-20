@@ -5,10 +5,26 @@ sans la VM VibeStarter.
 
 ## Installer
 
+Depuis WSL, en root :
+
 ```bash
-mkdir -p ~/v3d && cp /mnt/c/<chemin>/v3d ~/v3d/v3d && chmod +x ~/v3d/v3d
-~/v3d/v3d --version
+install -m 755 /mnt/c/<chemin>/bin/v3d /usr/local/bin/v3d
+v3d --version
 # v3d 0.1.0 commit 2c6aef84a54f76da83f2d9586f25d248e34ca717 package 2 scene 9 x86_64-linux
+```
+
+Ou sans installer, juste pour un essai :
+
+```bash
+chmod +x ./bin/v3d && ./bin/v3d --version
+```
+
+Depuis PowerShell, appeler WSL directement :
+
+```powershell
+wsl -e v3d --version
+wsl -e v3d new
+wsl -e v3d run build.v3
 ```
 
 Dépendances : `libc.so.6`, `libgcc_s.so.1` — rien d'autre.
