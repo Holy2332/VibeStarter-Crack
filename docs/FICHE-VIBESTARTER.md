@@ -14,7 +14,7 @@ Aucune session VibeStarter : tout ce qui est écrit ici a été obtenu sans comp
 | Build minifié complet | 4.7.3, 300+ fichiers JS/CSS/HTML/fonts | `VibeStarter-Local\app\` + dépôt GitHub |
 | Le pont runtime | `bridge.js` (18,7 Ko) — recréé, simule le runtime Tauri | `vibeStarter-local\bridge.js` |
 | Le serveur local | `serve.py` (2,6 Ko) + `start.cmd` | idem |
-| Publication | dépôt public `Holy2332/VibeStarter-Crack` — 394 fichiers, 21,6 Mo | GitHub |
+| Publication | dépôt Git public (GitHub) — 404 fichiers, 21,6 Mo | GitHub |
 
 Prototype fonctionnel : démarre sur Projets, création/ouverture de projet, tous les onglets,
 tous les Paramètres, Compte, Consommation, Abonnement. Zéro erreur console, zéro requête externe.

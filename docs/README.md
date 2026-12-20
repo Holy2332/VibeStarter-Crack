@@ -20,6 +20,7 @@ et le mécanisme du dépôt des savoir-faire (`[deposit]`) expliqué en clair.
 | `v3d-publish-session.txt` | la session VM complète : `v3d new` → `run` → `publish` |
 | `v3d-publish-test.ps1` | le script qui pilote la VM (serial TCP) et sort un paquet |
 | `vm-boot.cmd` | lance la VM invité VibeStarter (double-clic) |
+| `v3d-wsl.md` | v3d sous WSL : installation, cycle new → run → publish, options |
 | `squashfs_skills.py` | lecteur squashfs 4.0 en Python pur (zstd/lzma/gzip) — `--ls --find --cat --extract` |
 
 ---
