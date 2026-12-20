@@ -1,0 +1,215 @@
+root      ::= line ( "\n" line )* "\n"?
+line      ::= sp ( stmt ( sp ";" sp stmt )* )? sp comment?
+stmt      ::= assign | for | if | def | assert | print | return | global | pipe
+assign    ::= ident sp ( "=" | "+=" | "-=" | "*=" | "/=" ) sp expr
+for       ::= "for" sp1 ident sp1 "in" sp1 expr sp block
+if        ::= "if" sp1 expr sp block ( gap ( "else" sp1 "if" | "elif" ) sp1 expr sp block )* ( gap "else" sp block )?
+gap       ::= ( sp comment? "\n" )* sp
+def       ::= "def" sp1 ident ( sp1 ident ( "=" unary )? )* sp block
+block     ::= "{" ( sp stmt ( sp ( ";" | "\n" ) sp stmt? )* )? ( "\n" sp )* sp "}"
+assert    ::= "assert" sp1 expr ( sp "," sp expr )?
+print     ::= ( "?" | "print" sp1 ) sp expr ( sp "," sp expr )* | "print(" sp items? sp ")"
+return    ::= "return" ( sp1 expr )?
+global    ::= "global" ( sp1 ident )+
+pipe      ::= gesture ( sp "|" "\n"? sp gesture )*
+gesture   ::= verb ( sp1 word )*
+verb      ::= [A-Za-z_] [A-Za-z0-9_-]*
+word      ::= piece+
+piece     ::= [^ \t\n;|{}"#] [^ \t\n;|{}"]* | "{" sp expr sp "}" | string
+comment   ::= "#" [^\n]*
+expr      ::= or ( sp1 "if" sp1 or sp1 "else" sp1 expr )?
+or        ::= and ( sp1 "or" sp1 and )*
+and       ::= not ( sp1 "and" sp1 not )*
+not       ::= "not" sp1 not | compare
+compare   ::= range ( sp ( "==" | "!=" | "<=" | ">=" | "<" | ">" | "in" | "not" sp1 "in" ) sp range )*
+range     ::= sum ( sp ".." sp sum )?
+sum       ::= term ( sp [-+] sp term )*
+term      ::= unary ( sp ("//" | [*/%]) sp unary )*
+unary     ::= [-+] sp unary | power
+power     ::= postfix ( sp ( "**" | "^" ) sp unary )?
+postfix   ::= atom ( "." ident | "[" sp expr sp "]" | "[" sp expr? sp ":" sp expr? sp "]" )*
+atom      ::= number | string | "true" | "false" | ident ( "(" sp args? sp ")" )? | "{" sp expr sp "}" | "(" sp expr sp ")" | "(" sp expr sp "," sp items sp ")" | "[" sp items? sp "]" | "[" sp expr sp1 "for" sp1 ident sp1 "in" sp1 or ( sp1 "if" sp1 or )? sp "]"
+items     ::= expr ( sp "," sp expr )* ( sp "," )?
+args      ::= arg ( sp "," sp arg )* ( sp "," )?
+arg       ::= ( ident sp "=" sp )? expr
+number    ::= ( [0-9]+ ( "." [0-9]+ )? | "." [0-9]+ ) ( [eE] [-+]? [0-9]+ )?
+string    ::= "\"" ( [^"\\{\n] | "\\" ["\\{}nt] | "{" sp expr sp "}" )* "\""
+ident     ::= [A-Za-z_] [A-Za-z0-9_]*
+sp        ::= [ \t]*
+sp1       ::= [ \t]+
+(* v3d script grammar, ISO 14977 EBNF. A gesture's words are those of the
+   command line: their meaning is the command's (v3d spec <verb>). *)
+script    = { [ statement ] , sep } , [ statement ] ;
+sep       = newline | ";" ;
+statement = assign | for | if | def | assert | print | return | global | pipe ;
+assign    = ident , ( "=" | "+=" | "-=" | "*=" | "/=" ) , expr ;
+for       = "for" , ident , "in" , expr , block ;
+if        = "if" , expr , block ,
+            { ( "else" , "if" | "elif" ) , expr , block } , [ "else" , block ] ;
+            (* else may follow } on a later line, past blank and comment lines *)
+def       = "def" , ident , { ident , [ "=" , unary ] } , block ;
+block     = "{" , script , "}" ;
+assert    = "assert" , expr , [ "," , expr ] ;
+print     = ( "?" | "print" ) , expr , { "," , expr }
+          | "print" , "(" , [ items ] , ")" ;
+return    = "return" , [ expr ] ;                  (* in a def *)
+global    = "global" , ident , { [ "," ] , ident } ;  (* in a def *)
+pipe      = gesture , { "|" , [ newline ] , gesture } ;
+gesture   = verb , { word } ;
+            (* "include" , word : a gesture of its own, alone on a top-level line:
+               runs the lines of that file here *)
+verb      = ( letter | "_" ) , { letter | digit | "_" | "-" } ;
+word      = piece , { piece } ;
+piece     = wordchar , { wordchar } | "{" , expr , "}" | string ;
+wordchar  = ? any character except space, tab, newline, "{", "}", '"', and ";" "|"
+              outside ( ) ? ;
+comment   = "#" , ? any characters up to the end of the line ? ;
+            (* where a word or a statement could start *)
+expr      = or , [ "if" , or , "else" , expr ] ;
+or        = and , { "or" , and } ;
+and       = not , { "and" , not } ;
+not       = "not" , not | compare ;
+compare   = range , { ( "==" | "!=" | "<=" | ">=" | "<" | ">" | "in" | "not" , "in" ) , range } ;
+range     = sum , [ ".." , sum ] ;
+sum       = term , { ( "+" | "-" ) , term } ;
+term      = unary , { ( "*" | "//" | "/" | "%" ) , unary } ;
+unary     = ( "-" | "+" ) , unary | power ;
+power     = postfix , [ ( "**" | "^" ) , unary ] ;
+postfix   = atom , { "." , ident | "[" , expr , "]" | "[" , [ expr ] , ":" , [ expr ] , "]" } ;
+atom      = number | string | "true" | "false"
+          | ident , [ "(" , [ args ] , ")" ]
+          | "{" , expr , "}"
+          | "(" , expr , ")" | "(" , expr , "," , items , ")"
+          | "[" , [ items ] , "]"
+          | "[" , expr , "for" , ident , "in" , or , [ "if" , or ] , "]" ;
+items     = expr , { "," , expr } , [ "," ] ;
+args      = arg , { "," , arg } , [ "," ] ;
+arg       = [ ident , "=" ] , expr ;               (* name= for a def *)
+number    = ( digit , { digit } , [ "." , digit , { digit } ] | "." , digit , { digit } ) ,
+            [ ( "e" | "E" ) , [ "+" | "-" ] , digit , { digit } ] ;
+string    = '"' , { strchar | "\" , ( '"' | "\" | "{" | "}" | "n" | "t" )
+          | "{" , expr , "}" } , '"' ;
+strchar   = ? any character except '"', "\", "{", newline ? ;
+ident     = ( letter | "_" ) , { letter | digit | "_" } ;
+letter    = ? A-Z a-z ? ;
+digit     = ? 0-9 ? ;
+newline   = ? line feed ? ;
+(* Spaces and tabs separate tokens; inside ( ) and [ ] newlines do too. *)
+Pieces: model the detail that has its own edge (a joint, a gap) instead of painting it.
+  separate o along=x|y|z [n=5 | size=w]      slabs across the axis
+  separate o around=x|y|z n=16 [center=x,y,z] [depth=d] [phase=deg] [key=d]
+        wedges around the axis through center (default: o's origin). A volume that
+        does not go all around (a half ring) is divided over the arc it covers.
+        depth= keeps d under the outside (hollow wedges); key= the middle piece of an
+        odd n= longer outward and thicker
+  separate o courses=h [along=x | around=y n=12] [size=w] [bond=0.5] [up=y]
+        courses h high stacked along up=, each cut into pieces size= long (2 h), every
+        other course shifted by bond (a running bond); up=z on a slab: a grid of tiles
+  separate o cells=w [seed=]                  plates about w across round points spread
+        over the skin: a network of cracks, not slices nor a star (mortar=d:lava: they
+        glow; proud=, turn= lift and tilt the plates out of the skin)
+  separate o bricks=h [size=2h] [tones=3] [up=y]
+        the volume rebuilt as bricks on a world grid of h (limbs cut apart share it):
+        each cell whose middle it holds (thinner than a cell: those its skin
+        crosses), the outside only (none inside another object: a leg in the
+        body; pose the parts apart, then brick them).
+        The size follows the mass: on the broad faces of a big volume long bricks,
+        two wide, two courses tall (up to 6h x 2h x 2h); on edges, thin limbs and
+        small parts short ones (h, 2h): masonry, not a grid of cubes. Whole cells:
+        the outline moves in or out by up to half a brick (a ball's poles flatten:
+        a finer cell keeps them), under y=0 too where the volume dips below it
+        (ground it first). Each part (a shell) as it reads: a sheet (a wing's
+        web, even sagging or bowed) in plates half a cell thick that
+        follow it, rows level, edge cut; a part thinner than 1.5 h (a claw, a horn,
+        a tooth, a chain's digits) kept as it is; marks (tip0, joint1) stay. Each
+        brick takes the material of the face nearest it: assign a gradient or a
+        belly before, it comes out in bricks (bands width=h: bars and glowing slits
+        a cell wide, a lantern in the body's bricks); a tone among tones= shades, 20%
+        apart (tones=1: none). A third of the bricks stand up to proud=0.12h out,
+        those turned up turn up to turn=5 degrees (proud=0 turn=0: a flat wall);
+        bevel=h/10 on the faces turned out. A backing just under the bricks closes
+        every joint, whatever the height it was laid at (mortar=0: at their bottom;
+        mortar=d:lava a glowing one). Over the triangle limit, bricks merge longer.
+        Publish lays every color of the bricks on one palette: one MeshPart.
+  every form: [gap=0.03] [bevel=0.02] [jitter=0] [proud=0] [turn=0] [mats=a,b,c]
+        [seed=1] [mortar=d[:mat]]
+        gap     joint width (studs); bevel  chamfer of each piece's sharp edges
+        jitter  each piece up to that much smaller (0..0.9); proud  out by up to d (away
+                from the axis; else along the thinnest axis, to the front -Z or the top)
+        turn    tilted by up to deg about that direction; mats  materials given in
+                order along the cut, piece by piece; seed  the draws
+        mortar  the volume itself d under the outside, seen in the joints instead of
+                daylight (gap=0.02 mortar=0.04:m1); under hollow wedges (depth=) a
+                layer under them only, the hollow left open (mortar under depth).
+                Joints up to 0.1 get one by default (mortar=0: open, publish: gap);
+                paint keeps a mortar of its own material
+  The pieces keep the volume's shape (its curves, its slopes, its openings) and stay one
+  object: one MeshPart, each piece a shell. In expressions piece is its number:
+    paint o "wood:piece=0.15"           each piece its own grain along its length, its
+                                         tone +-15% (piece=0: grain only); not neon
+    assign o color=c*(0.85+0.3*rand(piece))         a tone per piece
+  separate o islands: each shell its own object.
+  e.g. separate o along=x n=6 gap=0.02              6 slabs across x, 0.02 joints
+       separate o around=y n=18 depth=0.12          18 hollow wedges around y
+       separate o courses=0.5 size=1 mortar=0.05    courses of 1-stud pieces in mortar
+       separate o bricks=0.4 turn=6                 a body of 0.4 bricks, a few tilted
+  A cut through a pinch, or one that would break a face, is moved a little first (a
+    note says so). Refusals: split-none (fewer than 2 pieces), split-many (over 4096),
+    split-cut and geometry-broken (no small move passes: the fix is a line that does),
+    split-mortar (thinner than that), triangle-limit (the fix gives n= or tris= that fit).
+Rows (spec place): place o on=b face=front u=-0.85..0.85 n=7 depth=0.02
+ink: a black outline round the model, as Studio shows it (one setting, any style)
+  ink   its width follows the model (height / 48)   ink w=0.15   ink no
+  mat ink color=#2a1a40   another color (ink is a black matte material)
+The model wrapped a width larger, faces turned in: only the rim past the silhouette shows;
+creases under four widths fill, a wider gap between limbs stays open. Small pieces set on
+the front of a larger one (eyes, beak, cheeks, fangs) stay bare: no line inside the face. Still
+model: one shell round it all; moving: one per part; a rigged skin carries its own (not
+with studs, maps or Neon). Neon and Glass stay bare. Its triangles: on the ink line, in
+MeshParts of their own. In the package a dark ink is Neon (flat black in Studio), never
+queried nor touched.
+place: gestures that put an object where another one says. They move the object by its
+origin (children follow); boxes and contacts cover the object and its descendants.
+  group g at=0,1,0 in=p    an object without mesh, to hold others and pivot them
+                           (under a moved p: end with world or local, as add)
+  ground o [y=0]           puts the bottom of o at height y (all: the whole model)
+  mount floor|wall|free    on the floor (default), hung by its back (largest z moved to
+                           0, front -Z), or floating on purpose; else publish refuses
+                           a model in the air
+  on o base                rests o on top of base, x and z kept (contact found at vertices)
+  center o [ref] [axes=xz] puts the box center of o on ref's (on the world origin without ref)
+  align o ref y=min        o.min.y = ref.min.y; x=min:max puts o right against ref
+  origin o at=bottom       puts o's origin (pivot) at a world point, bottom or center of
+                           its box; nothing moves in the world (mesh, children, bones)
+  ? size(o), clearance(a, b)   measures are queries (spec lang): size center lo hi
+                           volume area tris; clearance touches overlaps on drop; a
+                           section: loops section_area (o, "y", 0.5)
+  dup o [name] [by=x,y,z]  a copy (mesh, materials, UVs, bake); children: dup o children
+  place o on=b at=x,y,z    stands o on b's surface along its normal, turned or curved: below
+Posing by faces and directions: write an ornament once, in a face's frame.
+  place o on=b face=front|back|left|right|top|bottom [u=0] [v=0] [depth=0] [spin=0]
+        [up=-z|y|x,y,z] [conform]
+        o on that face of b's box (b's own axes, its descendants included): u and v
+        run -1..1 from edge to edge, 0,0 the middle; u to the right and v up as one
+        sees the face from outside (top and bottom: v toward the back, +Z). o sits on
+        the first surface of b seen there along the normal (a sunk panel, a bevel), or
+        on the face's plane where nothing is under (a crest above the top edge, v=1.2):
+        the note says which. o's own axes as made (its rotation is replaced): its front
+        (-Z) out, its +Y up the face, the back of its box on the surface (a piece thin
+        along Y or X, a disc or a slab, lies flat: that axis out); spin= turns
+        it about the normal, up= picks another own axis to face out. The same words on
+        another face give the same spot of that face; a script redone with a wider body
+        moves every ornament with it:
+          for f in ["front", "right"] { add star s{f} r=0.3 | place on=body face={f} u=0.7 v=0.8 }
+  place o on=b face=right out [sweep=20] [reach=] [alone]   o stands out of that side:
+        its +X (as drawn) along the normal, +Y up the face, its origin (the root) on u,v; sweep= turns
+        it back; reach= how far, in heights of b (else as drawn); on left and
+        right a mirrored twin o_mirror (alone: none)
+  face(b, "front", u, v)   the point there (on the plane);  face(b, "front")   its middle
+  face_normal(b, "front")  outward normal;  face_size(b, "front")   (width, height)
+        in expressions: a tube between two stars, normal={face_normal(b, f)}
+  rot o face=x,y,z|hero|iso|front|...  [up=0,1,0] [axis=-z]   o's front (-Z, or axis=)
+        looks along the direction (hero: at the hero camera), its top kept toward up=;
+        about its origin; the absolute turn, written back as rot= in the note
+  rot o lookat=x,y,z|<obj> [up=] [axis=]   the same, at a point or an object's center
+Rows and grids: copies of o laid like place 

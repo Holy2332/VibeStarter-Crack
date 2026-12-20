@@ -57,3 +57,22 @@ Cet aperçu simule le runtime côté navigateur ; il ne reproduit pas les servic
 3. **Repli générique** (`defaultFor`) : toute commande de type liste (`*_list`, `list_*`, `entries`…) renvoie `[]` ; les lectures renvoient `null` ; les actions renvoient `true`.
 
 Pour ajouter une donnée de démo ou corriger un écran, ajouter/ajuster un handler dans l'objet `handlers`. Si un écran plante avec `x.map`/`x.length`/`not iterable`, c'est qu'une commande renvoie `null` là où l'UI attend un tableau ou un objet : lui donner la forme attendue dans `handlers`.
+
+## Dossier docs/
+
+Ce dépôt documente aussi ce qui a été récupéré sur VibeStarter 4.7.3 hormis l'interface :
+lecture statique des binaires, système de fichiers de la VM invité, et une VM lancée à la main.
+
+| Fichier | Ce que c'est |
+|---|---|
+| docs/FICHE-VIBESTARTER.md | la fiche complète : ce qu'on a / ce qu'on n'a pas |
+| docs/v3d-manuel.txt | le manuel intégré du binaire v3d (2,8 Mo de strings) |
+| docs/v3d-grammar.gbnf | la grammaire du langage de script de v3d, en GBNF |
+| docs/v3d-verbes.txt | les verbes extraits du manuel |
+| docs/v3d-manifest-example.json | un vrai manifest.json produit par v3d publish |
+| docs/v3d-publish-session.txt | la session VM : v3d new → run → publish |
+| docs/v3d-publish-test.ps1 | le script qui pilote la VM par serial TCP |
+| docs/vm-boot.cmd | lance la VM invité VibeStarter (double-clic) |
+| docs/squashfs_skills.py | lecteur squashfs 4.0 en Python pur (zstd/lzma/gzip) |
+
+Voir docs/README.md pour le détail.
